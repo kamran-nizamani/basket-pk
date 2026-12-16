@@ -1,0 +1,3 @@
+# Contributing
+
+Branch from main. Run node --test test.cjs and node --check ui.js on Node 24. Include a regression test for calculation changes. For UI changes compare the README example, reset, invalid input and CSV in a narrow and wide browser. Cite the exact PBS date, table, city, unit and AVG column for data changes. Preserve row order, never insert missing prices as zero, and keep personal information out of fixtures. Submit focused conventional commits and describe verification in your pull request.
