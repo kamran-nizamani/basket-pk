@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Basket PK | Compare grocery prices</title>
+<link rel="stylesheet" href="style.css">
+<main><header><b>◒ &nbsp; Basket PK</b><small>PAKISTAN &nbsp; / &nbsp; PRICE ARCHIVE</small></header>
+<h1>What did your basket cost?</h1>
+<p>Compare the same groceries across seven cities using historical PBS averages.</p>
+<div id="status" role="status">Loading prices…</div>
+<section hidden>
+<div class="pair"><label>Baseline<select id="a"></select></label><label>Compare with<select id="b"></select></label></div>
+<article><div>Basket difference <strong id="diff" aria-live="polite"></strong></div><div id="totals"></div></article>
+<div class="row"><b>Groceries</b><b>Qty</b><b>Base (Rs)</b><b>Other (Rs)</b></div>
+<div id="list"></div>
+<footer><button id="save">Export CSV ↓</button><button id="reset">Reset</button></footer>
+<p>Enter 0–99 whole units. Both columns show line totals. These are historical city averages, not current shop prices or an inflation index.</p>
+<p>Pakistan Bureau of Statistics · Appendix A, page 2 &nbsp; <a id="first">6 March 2025</a> &nbsp; <a id="second">20 March 2025</a></p>
+</section></main>
+<script src="core.js"></script><script src="ui.js"></script></html>
