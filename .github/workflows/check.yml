@@ -12,3 +12,5 @@ jobs:
           node-version: 24
       - run: node --check ui.js
       - run: node --test test.cjs
+
+      - run: python3 -m unittest discover -s tools

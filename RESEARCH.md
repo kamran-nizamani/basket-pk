@@ -4,7 +4,7 @@
 
 Build a reproducible grocery basket comparison for students, households and local reporters. A correspondent can hold quantities constant, change one city and export the arithmetic with both source links. A student can repeat the comparison with different quantities. These are proposed uses. No interviews, signups or willingness-to-pay evidence yet.
 
-[Pakistan Bureau of Statistics](https://www.pbs.gov.pk/price-statistics/) publishes weekly observations for 51 items across 50 markets in 17 cities. The two linked annexures in the README separate city averages, minima and maxima. A reader comparing a personal basket across weeks has to align units, select the same columns and apply quantities. [Dawn's Karachi flour reporting](https://www.dawn.com/news/2048005) illustrates why reporting the type of price matters. A survey average cannot establish today's retail quote or a regulatory violation.
+[Pakistan Bureau of Statistics](https://www.pbs.gov.pk/price-statistics/) publishes weekly observations for 51 items across 50 markets in 17 cities. The linked annexures in the README separate city averages, minima and maxima. A reader comparing a personal basket across weeks has to align units, select the same columns and apply quantities. [Dawn's Karachi flour reporting](https://www.dawn.com/news/2048005) illustrates why reporting the type of price matters. A survey average cannot establish today's retail quote or a regulatory violation.
 
 ## Options
 
@@ -20,12 +20,20 @@ Scores are engineering judgments on a 1–5 scale. Weights in order are impact 2
 
 ## Feasibility and next milestone
 
-A small read-only dataset and deterministic arithmetic are sufficient. The first version includes only 70 averages from two March 2025 dates, separated by 14 days. It cannot measure national inflation. Comparing different dates and cities combines both effects. Publication lag, missing values and changing units are risks. Never substitute zero for a missing price.
+A small read-only dataset and deterministic arithmetic are sufficient. The first version included 70 averages from two March 2025 dates, separated by 14 days. It cannot measure national inflation. Comparing different dates and cities combines both effects. Publication lag, missing values and changing units are risks. Never substitute zero for a missing price.
 
-[Data expansion milestone](https://github.com/kamran-nizamani/basket-pk/issues/1) requires provenance, stable identifiers and import checks. Before extending coverage, ask a student and a reporter to reproduce one same-date comparison from the official table. Record discrepancies and time taken with consent.
+[Data expansion milestone](https://github.com/kamran-nizamani/basket-pk/issues/1) requires provenance, stable identifiers and import checks. A future opt-in study could measure whether students and reporters can reproduce a same-date comparison from the official table. Record discrepancies and time taken with consent.
 
 ## Engineering log
 
 17 December 2026 · Implemented the UI, arithmetic module, JSON observations, SQLite API and test suite in [4c827fc](https://github.com/kamran-nizamani/basket-pk/commit/4c827fcd2d91fa2648930c489ca764455dbe6491). Four local tests passed including 196 ordered comparisons and API error cases. Corrected a handwritten expected value after checking the five components. Browser smoke check covered the initial totals, quantity changes and reset. GitHub Pages configured for the static UI. Server tested locally.
 
 Upstream lead [frictionless-py #1622](https://github.com/frictionlessdata/frictionless-py/issues/1622) reports an environment-dependent closed stream during CSV transforms. Reproduce on the current release with generated fixtures at varying sizes before proposing a patch. No reproduction or PR yet.
+
+### 17 December 2026 · December coverage
+
+[Source checks](DATA.md) for [issue 1](https://github.com/kamran-nizamani/basket-pk/issues/1) matched 170 workbook averages to the PDF tables. The release has 240 prices in 48 rows. Defaulting to consecutive weeks in one city isolates time. The UI warns when both dimensions change. The export and API now identify the source page for each city.
+
+The custom basket still ranks first at 3.80/5. Two consecutive weeks improve feasibility evidence but do not establish adoption or support a forecast. Demand remains 3/5. The next priority is to check more weeks for comparable units and missing prices. No user outreach or second project.
+
+Upstream reproduction on Python 3.12.16 with Frictionless 5.21.0 found [#1898](https://github.com/frictionlessdata/frictionless-py/issues/1898) with petl 1.8.2. [PR 1899](https://github.com/frictionlessdata/frictionless-py/pull/1899) already addresses the missing imports. With petl 1.7.17 in isolation, the [#1622](https://github.com/frictionlessdata/frictionless-py/issues/1622) pipeline on generated CSV passed at 50 rows and reported a closed file at 197 and 10,001. These sizes describe one run. The failure threshold can vary. Next isolate which transformation closes the stream and test against upstream main. No upstream patch submitted.

@@ -1,0 +1,33 @@
+# Price provenance and release checks
+
+Retrieved 17 December 2026 from the [Pakistan Bureau of Statistics weekly SPI archive](https://www.pbs.gov.pk/price-statistics/). Appendix A gives city averages in rupees. Basket PK selects wheat flour bags (20 kg), farm eggs (dozen), potatoes, onions and tomatoes (one kg each), in that order. Multiply each AVG by 100 to store integer paisa. Each basket is a simple sum of selected quantities times unit averages. No official endorsement or SPI weights are implied.
+
+The [PBS dissemination page](https://www.pbs.gov.pk/data-dissemination/) describes the policy framework. A consultation draft is insufficient to establish a blanket reuse license. Retain attribution, date, transformations and source links. The repository does not redistribute the reports or grant rights over PBS publications. Verify applicable terms for further reuse.
+
+| Date and period | Official workbook and report | Row IDs |
+|---|---|---|
+| 03 Dec 2026 · 2 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.pdf) | 14–30 |
+| 10 Dec 2026 · 3 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.pdf) | 31–47 |
+
+Original March rows 0–13 retain their IDs. Their sources are in the README. Only December observations went through the following two-format check.
+
+## Reproduce
+
+Use trusted local copies of the four files above, Python 3.12, openpyxl 3.1.5 and Poppler pdftotext. From the repository root run
+
+```sh
+python tools/pbs.py Annex_03.12.2026.xlsx Annex_03.12.2026.pdf 03-12-2026 2 > week2.json
+python tools/pbs.py SPI-Annexture_10.12.2026.xlsx SPI-Annexture_10.12.2026.pdf 10-12-2026 3 > week3.json
+node -e "require('node:assert/strict').deepEqual(require('./data.json').slice(14,48), [...require('./week2.json'), ...require('./week3.json')])"
+```
+
+Each command emits candidate rows only after checking all three city blocks and comparing every selected AVG against the PDF. Changes to city codes, item labels, units, bounds or missing values require review. A new week needs a fresh period index, an appended block, date and source registration in core.js, coverage checks and review of the new default comparison. Review source hashes if a report changes. Keep temporary files out of commits.
+
+### SHA-256
+
+```
+df2022e0f2e6cfcca453676a05464e753b6a3f4bad003fdb813fa6063f3b3488  Annex_03.12.2026.xlsx
+84b3cf52f996fa918297db34d30ae3e07b15f5b903edba61a9b3053c06d709f3  Annex_03.12.2026.pdf
+f579eefd827adc1a28085e44a38219d298fdf67f85065db3810c941681dc9e4c  SPI-Annexture_10.12.2026.xlsx
+41585a28054713748fd05300acbab9f1ecb7ce6b17d65a24191bd672d797cd67  SPI-Annexture_10.12.2026.pdf
+```

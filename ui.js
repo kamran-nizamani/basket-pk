@@ -6,9 +6,16 @@ async function start(){
   const rows = await res.json()
   const names = rows.map(([city,t])=>city+' · '+dates[t])
   const a=$('#a'), b=$('#b')
-  for(const select of [a,b]) names.forEach((name,i)=>select.add(new Option(name,i)))
-  $('#first').href=sources[0]
-  $('#second').href=sources[1]
+  for(const select of [a,b]){
+    for(let t=dates.length-1;t>=0;t--){
+      const group=document.createElement('optgroup')
+      group.label=dates[t]
+      rows.forEach((row,i)=>{
+        if(row[1]===t) group.append(new Option(names[i],i))
+      })
+      select.append(group)
+    }
+  }
   const inputs=items.map((item,i)=>{
     const row=document.createElement('div')
     row.className='row'
@@ -18,6 +25,15 @@ async function start(){
   })
   let current
   function update(){
+    const base=rows[a.value], other=rows[b.value]
+    $('#context').textContent=a.value===b.value?'Both selections are identical.':
+      base[1]===other[1]?'Same date · comparing cities':
+      base[0]===other[0]?'Same city · comparing dates':
+      'Both city and date changed. The difference includes both effects.'
+    for(const [link,select] of [[$('#first'),a],[$('#second'),b]]){
+      link.textContent=names[select.value]+' (PDF)'
+      link.href=sourceFor(rows[select.value])
+    }
     const valid=inputs.every(el=>el.validity.valid)
     current=valid?compare(rows,+a.value,+b.value,inputs.map(el=>el.valueAsNumber)):null
     $('#save').disabled=!current || !current.start
@@ -29,7 +45,8 @@ async function start(){
     })
   }
   function reset(){
-    a.value='4'; b.value='9'
+    const sukkur=rows.flatMap(([city],i)=>city==='Sukkur'?[i]:[])
+    a.value=sukkur.at(-2); b.value=sukkur.at(-1)
     inputs.forEach(el=>el.value=1)
     update()
   }
@@ -37,12 +54,18 @@ async function start(){
     const csv=[['Item','Units',names[a.value]+' PKR',names[b.value]+' PKR'],
       ...current.lines.map(l=>[l.item,l.quantity,money(l.start),money(l.end)]),
       ['Total','',money(current.start),money(current.end)],
-      ['Source','',sources[rows[a.value][1]],sources[rows[b.value][1]]]]
+      ['Source','',sourceFor(rows[a.value]),sourceFor(rows[b.value])]]
     const link=document.createElement('a')
     link.href=URL.createObjectURL(new Blob(['\ufeff'+csv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv'}))
     link.download='basket-pk.csv'
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+  }
+  $('#swap').onclick=()=>{
+    const previous=a.value
+    a.value=b.value
+    b.value=previous
+    update()
   }
   $('#reset').onclick=reset
   $('section').oninput=update

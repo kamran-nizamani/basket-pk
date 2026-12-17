@@ -1,7 +1,7 @@
 const {DatabaseSync} = require('node:sqlite')
 const {createServer} = require('node:http')
 const {readFileSync} = require('node:fs')
-const {compare,items,dates,sources} = require('./core')
+const {compare,items,dates,sources,sourceFor} = require('./core')
 const seed = require('./data.json')
 
 function serve() {
@@ -21,7 +21,7 @@ function serve() {
     try {
       if(req.method!=='GET') return json(405,{error:'GET only'})
       const {pathname,searchParams:p}=new URL(req.url,'http://localhost')
-      if(pathname==='/api/prices') return json(200,{rows,items,dates,sources})
+      if(pathname==='/api/prices') return json(200,{rows,items,dates,sources,rowSources:rows.map(sourceFor)})
       if(pathname==='/api/compare'){
         const values=['a','b','q'].map(k=>p.get(k))
         if(!values.every(s=>s && /^\d+(,\d+)*$/.test(s))) return json(400,{error:'Invalid parameters'})

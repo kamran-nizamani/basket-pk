@@ -1,7 +1,19 @@
 const items = ['Wheat flour · 20 kg','Eggs · dozen','Potatoes · kg','Onions · kg','Tomatoes · kg']
-const dates = ['06 Mar 2025','20 Mar 2025']
-const sources = ['SPI-Annex-USCP_06032025-1','SPI-AnnexUSCP_20032025-1']
-  .map(file => 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/'+file+'.pdf#page=2')
+const dates = ['06 Mar 2025','20 Mar 2025','03 Dec 2026','10 Dec 2026']
+const sources = ['SPI-Annex-USCP_06032025-1','SPI-AnnexUSCP_20032025-1','Annex_03.12.2026','SPI-Annexture_10.12.2026']
+  .map((file, i) => 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/'+file+'.pdf'+(i<2?'#page=2':''))
+
+// Appendix A groups cities in the same order as the PBS city codes.
+const pages = [
+  'Islamabad Rawalpindi Gujranwala Sialkot Lahore Faisalabad Sargodha',
+  'Multan Bahawalpur Karachi Hyderabad Sukkur Larkana Peshawar',
+  'Bannu Quetta Khuzdar'
+].map(group => group.split(' '))
+function sourceFor([city, period]) {
+  const page = pages.findIndex(group => group.includes(city))+1
+  if(!page || !sources[period]) throw new RangeError('Unknown PBS observation')
+  return sources[period].split('#')[0]+'#page='+page
+}
 
 function compare(rows, a, b, quantities) {
   if (![a,b].every(i => Number.isInteger(i) && i >= 0 && i < rows.length)
@@ -16,4 +28,4 @@ function compare(rows, a, b, quantities) {
   const start = total('start'), end = total('end')
   return {lines,start,end,delta:end-start}
 }
-if (typeof module !== 'undefined') module.exports = {compare,items,dates,sources}
+if (typeof module !== 'undefined') module.exports = {compare,items,dates,sources,sourceFor}
