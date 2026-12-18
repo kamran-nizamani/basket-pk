@@ -31,3 +31,7 @@ df2022e0f2e6cfcca453676a05464e753b6a3f4bad003fdb813fa6063f3b3488  Annex_03.12.20
 f579eefd827adc1a28085e44a38219d298fdf67f85065db3810c941681dc9e4c  SPI-Annexture_10.12.2026.xlsx
 41585a28054713748fd05300acbab9f1ecb7ce6b17d65a24191bd672d797cd67  SPI-Annexture_10.12.2026.pdf
 ```
+
+## Daily source checks
+
+The **Check PBS weekly prices** GitHub Actions workflow checks the PBS archive each day and on manual dispatch. When it finds a newer complete workbook and PDF, it validates the five selected items for all 17 cities against both documents and stores a JSON candidate as a workflow artifact for 14 days. The published calculator is not changed automatically. A maintainer must inspect provenance, append the rows, update dates and sources, run tests and publish the result. The check fails if PBS changes its layout, source host or data schema. GitHub-hosted workflows are subject to account usage limits and availability. PBS publishes these observations weekly, so a daily check does not make the prices daily.
