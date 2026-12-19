@@ -8,17 +8,19 @@ The [PBS dissemination page](https://www.pbs.gov.pk/data-dissemination/) describ
 |---|---|---|
 | 03 Dec 2026 · 2 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.pdf) | 14–30 |
 | 10 Dec 2026 · 3 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.pdf) | 31–47 |
+| 17 Dec 2026 · 4 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_17.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_17.12.2026.pdf) | 48–64 |
 
-Original March rows 0–13 retain their IDs. Their sources are in the README. Only December observations went through the following two-format check.
+Original March rows 0–13 retain their IDs. Their sources are in the README. All December observations went through the following two-format check.
 
 ## Reproduce
 
-Use trusted local copies of the four files above, Python 3.12, openpyxl 3.1.5 and Poppler pdftotext. From the repository root run
+Use trusted local copies of the source files, Python 3.12, openpyxl 3.1.5 and Poppler pdftotext. From the repository root run
 
 ```sh
 python tools/pbs.py Annex_03.12.2026.xlsx Annex_03.12.2026.pdf 03-12-2026 2 > week2.json
 python tools/pbs.py SPI-Annexture_10.12.2026.xlsx SPI-Annexture_10.12.2026.pdf 10-12-2026 3 > week3.json
-node -e "require('node:assert/strict').deepEqual(require('./data.json').slice(14,48), [...require('./week2.json'), ...require('./week3.json')])"
+python tools/pbs.py Annex_17.12.2026.xlsx Annex_17.12.2026.pdf 17-12-2026 4 > week4.json
+node -e "require('node:assert/strict').deepEqual(require('./data.json').slice(14,65), [...require('./week2.json'), ...require('./week3.json'), ...require('./week4.json')])"
 ```
 
 Each command emits candidate rows only after checking all three city blocks and comparing every selected AVG against the PDF. Changes to city codes, item labels, units, bounds or missing values require review. A new week needs a fresh period index, an appended block, date and source registration in core.js, coverage checks and review of the new default comparison. Review source hashes if a report changes. Keep temporary files out of commits.
@@ -35,3 +37,8 @@ f579eefd827adc1a28085e44a38219d298fdf67f85065db3810c941681dc9e4c  SPI-Annexture_
 ## Daily source checks
 
 The **Check PBS weekly prices** GitHub Actions workflow checks the PBS archive each day and on manual dispatch. When it finds a newer complete workbook and PDF, it validates the five selected items for all 17 cities against both documents and stores a JSON candidate as a workflow artifact for 14 days. The published calculator is not changed automatically. A maintainer must inspect provenance, append the rows, update dates and sources, run tests and publish the result. The check fails if PBS changes its layout, source host or data schema. GitHub-hosted workflows are subject to account usage limits and availability. PBS publishes these observations weekly, so a daily check does not make the prices daily.
+
+17 December 2026 source hashes, checked 19 December 2026. The candidate was cross-checked against the companion PDF.
+
+- XLSX SHA-256: c11275793aaeaf4dfd601336b3dfa9bb572f1d249b7e4c09e078717f8cb30dcd
+- PDF SHA-256: f33ecd3667329a333aa7e0b7d1e91a4be0aa8429edd7b9f3770c95b4e7a7e96a

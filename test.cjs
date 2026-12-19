@@ -49,11 +49,18 @@ test('December source pages and same-city weekly delta',()=>{
   assert.match(sourceFor(rows[4]),/06032025-1\.pdf#page=2$/)
 })
 test('all periods have unique city keys and complete positive prices',()=>{
-  assert.deepEqual(dates.map((_,i)=>rows.filter(r=>r[1]===i).length),[7,7,17,17])
+  assert.deepEqual(dates.map((_,i)=>rows.filter(r=>r[1]===i).length),[7,7,17,17,17])
   assert.equal(new Set(rows.map(([city,t])=>city+t)).size,rows.length)
   for(const [city,t,...prices] of rows){
     assert.ok(sourceFor([city,t]))
     assert.equal(prices.length,5)
     assert.ok(prices.every(n=>Number.isSafeInteger(n)&&n>0))
   }
+})
+
+test('17 December Sukkur basket and its PBS source',()=>{
+  assert.deepEqual(rows[59],['Sukkur',4,344000,32000,7000,10000,5000])
+  const {start,end,delta}=compare(rows,42,59,ones)
+  assert.deepEqual([start,end,delta],[398937,398000,-937])
+  assert.match(sourceFor(rows[59]),/Annex_17\.12\.2026\.pdf#page=2$/)
 })

@@ -1,6 +1,6 @@
 const items = ['Wheat flour · 20 kg','Eggs · dozen','Potatoes · kg','Onions · kg','Tomatoes · kg']
-const dates = ['06 Mar 2025','20 Mar 2025','03 Dec 2026','10 Dec 2026']
-const sources = ['SPI-Annex-USCP_06032025-1','SPI-AnnexUSCP_20032025-1','Annex_03.12.2026','SPI-Annexture_10.12.2026']
+const dates = ['06 Mar 2025','20 Mar 2025','03 Dec 2026','10 Dec 2026','17 Dec 2026']
+const sources = ['SPI-Annex-USCP_06032025-1','SPI-AnnexUSCP_20032025-1','Annex_03.12.2026','SPI-Annexture_10.12.2026','Annex_17.12.2026']
   .map((file, i) => 'https://www.pbs.gov.pk/wp-content/uploads/2020/07/'+file+'.pdf'+(i<2?'#page=2':''))
 
 // Appendix A groups cities in the same order as the PBS city codes.

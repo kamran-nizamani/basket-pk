@@ -43,3 +43,9 @@ Upstream reproduction on Python 3.12.16 with Frictionless 5.21.0 found [#1898](h
 PBS archive checked on 18 December and still lists 10 December as the latest complete weekly annexure. A scheduled GitHub Actions check now identifies newer reports and validates both formats before producing a review artifact. Publication remains manual. The [Sindh Bureau of Supply & Prices](https://agri.sindh.gov.pk/departments-wings/153) describes daily collection. The [Sindh Bureau of Statistics weekly report](https://sbos.sindh.gov.pk/files/SBOS/SPI/October%202026/SPI_Report_22_October_2026.pdf) includes Sukkur. The [Punjab Retail Price app](https://play.google.com/store/apps/details?id=pk.pitb.gov.ossp) describes daily divisional statistics. Programmatic access, reuse rights and Sukkur coverage for a free daily feed remain unverified. Official price controls and observed retail averages must stay distinct.
 
 The prior 3.80/5 basket ranking remains provisional. No fresh user interviews or independent demand measurement occurred. More timely verified data improves feasibility, without proving demand. One major project remains active.
+
+### 19 December 2026 · latest weekly report
+
+PBS published the 17 December weekly report on 18 December. The checker matched all 85 selected city prices across the official workbook and PDF. The 17-city release is appended with earlier row IDs preserved. Existing weighted basket score remains 3.80/5, subject to actual user research. A free machine-readable daily feed for Sindh remains unverified.
+
+Upstream Frictionless [issue 1622](https://github.com/frictionlessdata/frictionless-py/issues/1622) has an existing [PR 1626](https://github.com/frictionlessdata/frictionless-py/pull/1626). No duplicate patch was submitted. Daily PBS checker is scheduled but the first scheduled run has not been observed in the available workflow history. Manual live validation succeeded.

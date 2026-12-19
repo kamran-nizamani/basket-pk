@@ -2,11 +2,11 @@
 
 [Try the historical calculator](https://kamran-nizamani.github.io/basket-pk/)
 
-Compare the cost of the same quantities in two cities or on two dates. Export the itemized comparison and source links as CSV. Five groceries across four dates. Seven cities in March 2025 and all 17 PBS cities in December 2026. No live prices, forecasts or official inflation estimates.
+Compare the cost of the same quantities in two cities or on two dates. Export the itemized comparison and source links as CSV. Five groceries across five dates. Seven cities in March 2025 and all 17 PBS cities in December 2026. No live prices, forecasts or official inflation estimates.
 
 ## Try it
 
-Reset starts with Sukkur on 3 and 10 December 2026. One of each unit cost Rs 3,929.22 and Rs 3,989.37. The Rs 60.15 increase combines Rs 60 more for flour, Rs 20.15 more for eggs and Rs 20 less for tomatoes. Swap reverses the comparison without changing quantities.
+Reset starts with Sukkur on 10 and 17 December 2026. One of each unit cost Rs 3,989.37 and Rs 3,980.00. The basket decreased by Rs 9.37. Swap reverses the comparison without changing quantities.
 
 For a historical example, select Sukkur on 6 March 2025 and Karachi on 20 March 2025. One of each listed unit totals Rs 2,167.93 and Rs 2,336.26 respectively. Set flour to zero to remove the 20 kg bag. The difference falls from Rs 168.33 to Rs 20.31. Change just one selector at a time to isolate geography or time.
 
@@ -29,7 +29,7 @@ The server loads a fresh in-memory SQLite table on startup. The primary key is (
 
 PBS Appendix A, AVG columns, rows 1, 11, 21, 22 and 23. Original observations from page 2 of [6 March](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annex-USCP_06032025-1.pdf#page=2) and [20 March 2025](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-AnnexUSCP_20032025-1.pdf#page=2). Independent project. Source data belongs to its provider.
 
-December sources cover pages 1–3 of [3 December](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.pdf) and [10 December 2026](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.pdf). See [data checks](DATA.md) for workbook links, checksums and how to reproduce the extraction. The code license applies to software only.
+December sources cover pages 1–3 of [3 December](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.pdf) [10 December](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.pdf), and [17 December 2026](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_17.12.2026.pdf). See [data checks](DATA.md) for workbook links, checksums and how to reproduce the extraction. The code license applies to software only.
 
 Run `python3 -m unittest discover -s tools` for importer fixtures. For optional end-to-end checks install Playwright for Python and Chromium, start the server, then run `python tools/smoke.py`. Supply a URL as the first argument for a deployed site or set CHROMIUM to a local browser executable.
 

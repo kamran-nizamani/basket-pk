@@ -10,11 +10,11 @@ with sync_playwright() as p:
     for width in [360, 1366]:
         page = browser.new_page(viewport={"width": width, "height": 900})
         assert page.goto(url).ok
-        expect(page.locator('#diff')).to_have_text('+Rs 60.15', timeout=15000)
-        assert page.locator('#a option').count() == 48
+        expect(page.locator('#diff')).to_have_text('Rs -9.37', timeout=15000)
+        assert page.locator('#a option').count() == 65
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.click('#swap')
-        expect(page.locator('#diff')).to_have_text('Rs -60.15')
+        expect(page.locator('#diff')).to_have_text('+Rs 9.37')
         page.fill('#q0', '-1')
         expect(page.locator('#save')).to_be_disabled()
         page.click('#reset')
