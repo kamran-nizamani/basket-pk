@@ -5,6 +5,8 @@ import hashlib
 import json
 import re
 import tempfile
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -53,7 +55,20 @@ def archive_records(html):
 
 
 def download(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "BasketPK/1.0"}), timeout=45) as response:
+    request = urllib.request.Request(url, headers={"User-Agent": "BasketPK/1.0"})
+    for attempt in range(3):
+        try:
+            response = urllib.request.urlopen(request, timeout=45)
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 2:
+                raise
+            time.sleep(2 ** attempt)
+    with response:
         final = urllib.parse.urlparse(response.geturl())
         if final.scheme != "https" or final.hostname != "www.pbs.gov.pk":
             raise ValueError("Unexpected download redirect")
@@ -75,6 +90,9 @@ def known_date(core):
 
 def run(known, directory):
     import openpyxl
+    # A fresh destination prevents an old artifact being mistaken for a new report.
+    if (directory / "candidate.json").exists():
+        raise FileExistsError("Candidate already exists; choose a fresh output directory")
     html = download(ARCHIVE).decode("utf-8")
     date, links = archive_records(html)[0]
     if date <= known:

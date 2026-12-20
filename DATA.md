@@ -42,3 +42,5 @@ The **Check PBS weekly prices** GitHub Actions workflow checks the PBS archive e
 
 - XLSX SHA-256: c11275793aaeaf4dfd601336b3dfa9bb572f1d249b7e4c09e078717f8cb30dcd
 - PDF SHA-256: f33ecd3667329a333aa7e0b7d1e91a4be0aa8429edd7b9f3770c95b4e7a7e96a
+
+The checker retries HTTP 429, 500, 502, 503, 504 and network failures at most twice after the first attempt, waiting one and two seconds. Other HTTP errors fail immediately. To protect a previous candidate and prevent it from being mistaken for a new result, the checker stops if candidate.json already exists in its output directory. Choose a fresh output directory or retain and review the existing file separately.

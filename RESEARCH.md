@@ -49,3 +49,9 @@ The prior 3.80/5 basket ranking remains provisional. No fresh user interviews or
 PBS published the 17 December weekly report on 18 December. The checker matched all 85 selected city prices across the official workbook and PDF. The 17-city release is appended with earlier row IDs preserved. Existing weighted basket score remains 3.80/5, subject to actual user research. A free machine-readable daily feed for Sindh remains unverified.
 
 Upstream Frictionless [issue 1622](https://github.com/frictionlessdata/frictionless-py/issues/1622) has an existing [PR 1626](https://github.com/frictionlessdata/frictionless-py/pull/1626). No duplicate patch was submitted. Daily PBS checker is scheduled but the first scheduled run has not been observed in the available workflow history. Manual live validation succeeded.
+
+### 20 December 2026 · checker reliability
+
+The first scheduled PBS check completed successfully on 19 December. On 20 December the archive returned HTTP 503 once from the local runtime and later returned the latest available week, 17 December. Added bounded retries for transient server and network failures and protected existing candidate files against accidental overwrite. PBS remains a weekly source. The weighted 3.80/5 basket score remains a provisional engineering judgment with no new demand evidence. No second major project opened.
+
+Upstream Frictionless issue 1622 and PR 1626 remain open. The existing PR already addresses nested resource contexts. No new patch submitted.
