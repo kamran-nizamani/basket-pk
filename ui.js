@@ -7,7 +7,7 @@ async function start(){
   const names = rows.map(([city,t])=>city+' · '+dates[t])
   const a=$('#a'), b=$('#b')
   for(const select of [a,b]){
-    for(let t=dates.length-1;t>=0;t--){
+    for(const t of periodsNewestFirst()){
       const group=document.createElement('optgroup')
       group.label=dates[t]
       rows.forEach((row,i)=>{
@@ -45,8 +45,9 @@ async function start(){
     })
   }
   function reset(){
-    const sukkur=rows.flatMap(([city],i)=>city==='Sukkur'?[i]:[])
-    a.value=sukkur.at(-2); b.value=sukkur.at(-1)
+    const latest = periodsNewestFirst()
+    const sukkur = latest.map(period=>rows.findIndex(row=>row[0]==='Sukkur' && row[1]===period)).filter(i=>i>=0)
+    a.value=sukkur[1]; b.value=sukkur[0]
     inputs.forEach(el=>el.value=1)
     update()
   }

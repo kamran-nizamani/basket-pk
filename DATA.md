@@ -8,9 +8,10 @@ The [PBS dissemination page](https://www.pbs.gov.pk/data-dissemination/) describ
 |---|---|---|
 | 03 Dec 2026 · 2 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.pdf) | 14–30 |
 | 10 Dec 2026 · 3 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.pdf) | 31–47 |
+| 26 Nov 2026 · 5 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_26.11.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_26.11.2026.pdf) | 65–81 |
 | 17 Dec 2026 · 4 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_17.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_17.12.2026.pdf) | 48–64 |
 
-Original March rows 0–13 retain their IDs. Their sources are in the README. All December observations went through the following two-format check.
+Original March rows 0–13 retain their IDs. Their sources are in the README. The November and December observations went through the following two-format check.
 
 ## Reproduce
 
@@ -20,7 +21,8 @@ Use trusted local copies of the source files, Python 3.12, openpyxl 3.1.5 and Po
 python tools/pbs.py Annex_03.12.2026.xlsx Annex_03.12.2026.pdf 03-12-2026 2 > week2.json
 python tools/pbs.py SPI-Annexture_10.12.2026.xlsx SPI-Annexture_10.12.2026.pdf 10-12-2026 3 > week3.json
 python tools/pbs.py Annex_17.12.2026.xlsx Annex_17.12.2026.pdf 17-12-2026 4 > week4.json
-node -e "require('node:assert/strict').deepEqual(require('./data.json').slice(14,65), [...require('./week2.json'), ...require('./week3.json'), ...require('./week4.json')])"
+python tools/pbs.py Annex_26.11.2026.xlsx Annex_26.11.2026.pdf 26-11-2026 5 > week5.json
+node -e "require('node:assert/strict').deepEqual(require('./data.json').slice(14,82), [...require('./week2.json'), ...require('./week3.json'), ...require('./week4.json'), ...require('./week5.json')])"
 ```
 
 Each command emits candidate rows only after checking all three city blocks and comparing every selected AVG against the PDF. Changes to city codes, item labels, units, bounds or missing values require review. A new week needs a fresh period index, an appended block, date and source registration in core.js, coverage checks and review of the new default comparison. Review source hashes if a report changes. Keep temporary files out of commits.
@@ -44,3 +46,8 @@ The **Check PBS weekly prices** GitHub Actions workflow checks the PBS archive e
 - PDF SHA-256: f33ecd3667329a333aa7e0b7d1e91a4be0aa8429edd7b9f3770c95b4e7a7e96a
 
 The checker retries HTTP 429, 500, 502, 503, 504 and network failures at most twice after the first attempt, waiting one and two seconds. Other HTTP errors fail immediately. To protect a previous candidate and prevent it from being mistaken for a new result, the checker stops if candidate.json already exists in its output directory. Choose a fresh output directory or retain and review the existing file separately.
+
+26 November 2026 source hashes, checked 21 December 2026. Workbook averages were checked against the companion PDF.
+
+- XLSX SHA-256: a39f4349be39d93cd0b8a092e1e965bc718e9a948ecb93984b4dcfb8f1319391
+- PDF SHA-256: 11051b27fa43a34da308859b9fa2bdb4515a353835fdc967faae824211fe6ec2

@@ -89,7 +89,6 @@ def known_date(core):
 
 
 def run(known, directory):
-    import openpyxl
     # A fresh destination prevents an old artifact being mistaken for a new report.
     if (directory / "candidate.json").exists():
         raise FileExistsError("Candidate already exists; choose a fresh output directory")
@@ -98,6 +97,7 @@ def run(known, directory):
     if date <= known:
         print(f"Latest available PBS report: {date}. No new report after {known}.")
         return False
+    import openpyxl
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         hashes = {}

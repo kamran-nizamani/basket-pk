@@ -55,3 +55,11 @@ Upstream Frictionless [issue 1622](https://github.com/frictionlessdata/frictionl
 The first scheduled PBS check completed successfully on 19 December. On 20 December the archive returned HTTP 503 once from the local runtime and later returned the latest available week, 17 December. Added bounded retries for transient server and network failures and protected existing candidate files against accidental overwrite. PBS remains a weekly source. The weighted 3.80/5 basket score remains a provisional engineering judgment with no new demand evidence. No second major project opened.
 
 Upstream Frictionless issue 1622 and PR 1626 remain open. The existing PR already addresses nested resource contexts. No new patch submitted.
+
+### 21 December 2026 · coverage and test repair
+
+The most recent PBS report remained 17 December on the archive check. Added the 26 November report after comparing 85 selected prices with the workbook and PDF. Appended row IDs to preserve previous API indices. Dates in the interface now sort by date, so the newest Sukkur comparison remains the default. Basket PK now covers four consecutive weeks for all 17 cities.
+
+The previous GitHub test failed because the 20 December test called a function that imported openpyxl even when it only needed to reject an existing candidate. Moved the optional import to the point where a new workbook is opened. Tested the suite with Python site packages disabled and tested a live workbook and PDF validation.
+
+Frictionless issue 1622 and PR 1626 remain open. No duplicate contribution submitted. The 3.80/5 opportunity score remains a provisional engineering judgment without user demand validation.
