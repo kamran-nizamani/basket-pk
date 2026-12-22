@@ -2,7 +2,7 @@
 
 [Try the historical calculator](https://kamran-nizamani.github.io/basket-pk/)
 
-Compare the cost of the same quantities in two cities or on two dates. Export the itemized comparison and source links as CSV. Five groceries across six dates. Seven cities in March 2025 and all 17 PBS cities for four weeks in November and December 2026. No live prices, forecasts or official inflation estimates.
+Compare the cost of the same quantities in two cities or on two dates. Export the itemized comparison and source links as CSV. Five groceries across seven dates. Seven cities in March 2025 and all 17 PBS cities for five weeks in November and December 2026. No live prices, forecasts or official inflation estimates.
 
 ## Try it
 

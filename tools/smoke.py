@@ -11,10 +11,11 @@ with sync_playwright() as p:
         page = browser.new_page(viewport={"width": width, "height": 900})
         assert page.goto(url).ok
         expect(page.locator('#diff')).to_have_text('Rs -9.37', timeout=15000)
-        assert page.locator('#a option').count() == 82
+        assert page.locator('#a option').count() == 99
         assert page.locator('#a optgroup').all_text_contents()[2].startswith('Islamabad')
         assert page.locator('#a optgroup').nth(2).get_attribute('label') == '03 Dec 2026'
         assert page.locator('#a optgroup').nth(3).get_attribute('label') == '26 Nov 2026'
+        assert page.locator('#a optgroup').nth(4).get_attribute('label') == '19 Nov 2026'
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.click('#swap')
         expect(page.locator('#diff')).to_have_text('+Rs 9.37')

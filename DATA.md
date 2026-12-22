@@ -9,6 +9,7 @@ The [PBS dissemination page](https://www.pbs.gov.pk/data-dissemination/) describ
 | 03 Dec 2026 · 2 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_03.12.2026.pdf) | 14–30 |
 | 10 Dec 2026 · 3 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/SPI-Annexture_10.12.2026.pdf) | 31–47 |
 | 26 Nov 2026 · 5 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_26.11.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_26.11.2026.pdf) | 65–81 |
+| 19 Nov 2026 · 6 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_19.11.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_19.11.2026.pdf) | 82–98 |
 | 17 Dec 2026 · 4 | [XLSX](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_17.12.2026.xlsx) · [PDF](https://www.pbs.gov.pk/wp-content/uploads/2020/07/Annex_17.12.2026.pdf) | 48–64 |
 
 Original March rows 0–13 retain their IDs. Their sources are in the README. The November and December observations went through the following two-format check.
@@ -22,7 +23,8 @@ python tools/pbs.py Annex_03.12.2026.xlsx Annex_03.12.2026.pdf 03-12-2026 2 > we
 python tools/pbs.py SPI-Annexture_10.12.2026.xlsx SPI-Annexture_10.12.2026.pdf 10-12-2026 3 > week3.json
 python tools/pbs.py Annex_17.12.2026.xlsx Annex_17.12.2026.pdf 17-12-2026 4 > week4.json
 python tools/pbs.py Annex_26.11.2026.xlsx Annex_26.11.2026.pdf 26-11-2026 5 > week5.json
-node -e "require('node:assert/strict').deepEqual(require('./data.json').slice(14,82), [...require('./week2.json'), ...require('./week3.json'), ...require('./week4.json'), ...require('./week5.json')])"
+python tools/pbs.py Annex_19.11.2026.xlsx Annex_19.11.2026.pdf 19-11-2026 6 > week6.json
+node -e "require('node:assert/strict').deepEqual(require('./data.json').slice(14,99), [...require('./week2.json'), ...require('./week3.json'), ...require('./week4.json'), ...require('./week5.json'), ...require('./week6.json')])"
 ```
 
 Each command emits candidate rows only after checking all three city blocks and comparing every selected AVG against the PDF. Changes to city codes, item labels, units, bounds or missing values require review. A new week needs a fresh period index, an appended block, date and source registration in core.js, coverage checks and review of the new default comparison. Review source hashes if a report changes. Keep temporary files out of commits.
@@ -51,3 +53,8 @@ The checker retries HTTP 429, 500, 502, 503, 504 and network failures at most tw
 
 - XLSX SHA-256: a39f4349be39d93cd0b8a092e1e965bc718e9a948ecb93984b4dcfb8f1319391
 - PDF SHA-256: 11051b27fa43a34da308859b9fa2bdb4515a353835fdc967faae824211fe6ec2
+
+19 November 2026 source hashes, checked 22 December 2026.
+
+- XLSX SHA-256: 2f4a76cac5624c0d2809b572ced2ecbbab5d4f5ebbe56d585e164f14d74d5860
+- PDF SHA-256: 84c1b36fcaf89877e68cc08e2bb0ea39aefb6abaa01a257185264de363aeb7bd
