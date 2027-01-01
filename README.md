@@ -23,7 +23,7 @@ The server loads a fresh in-memory SQLite table on startup. The primary key is (
 ## API
 
 - GET /api/prices returns rows, items, dates, sources by period and rowSources with the exact PDF page per row. Each row is [city, date index, flour, eggs, potatoes, onions, tomatoes]. Prices are integer paisa per displayed unit.
-- GET /api/compare?a=4&b=9&q=1,1,1,1,1 returns lines, start, end and delta in paisa. Use zero-based row indices from the same release and five whole quantities in 0–99. Delta is end minus start. Invalid parameters return 400, unknown paths 404 and unsupported methods 405.
+- GET /api/compare?a=4&b=9&q=1,1,1,1,1 returns lines, start, end and delta in paisa. Supply exactly one each of a, b and q; duplicate values are rejected. Use zero-based row indices from the same release and five whole quantities in 0–99. Delta is end minus start. Invalid parameters return 400, unknown paths 404 and unsupported methods 405.
 
 ## Data and roadmap
 
