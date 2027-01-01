@@ -23,9 +23,14 @@ function serve() {
       const {pathname,searchParams:p}=new URL(req.url,'http://localhost')
       if(pathname==='/api/prices') return json(200,{rows,items,dates,sources,rowSources:rows.map(sourceFor)})
       if(pathname==='/api/compare'){
-        const values=['a','b','q'].map(k=>p.get(k))
-        if(!values.every(s=>s && /^\d+(,\d+)*$/.test(s))) return json(400,{error:'Invalid parameters'})
-        return json(200,compare(rows,+values[0],+values[1],values[2].split(',').map(Number)))
+        const values=['a','b','q'].map(k=>p.getAll(k))
+        if(!values.every(list=>list.length===1)) return json(400,{error:'Invalid parameters'})
+        const [a,b,q]=values.map(([value])=>value)
+        const quantities=q.split(',')
+        const integer=s=>s.length>0 && !/[^0-9]/.test(s)
+        if(!integer(a) || !integer(b) || quantities.length!==items.length || !quantities.every(integer))
+          return json(400,{error:'Invalid parameters'})
+        return json(200,compare(rows,Number(a),Number(b),quantities.map(Number)))
       }
       if(!Object.hasOwn(files,pathname)) return json(404,{error:'Unknown path'})
       const file=files[pathname]
