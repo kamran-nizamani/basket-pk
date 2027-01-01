@@ -38,6 +38,33 @@ test('SQLite round trip, endpoint totals, input and file boundaries',async t=>{
   }
 })
 
+test('comparison query rejects ambiguous or malformed values', async t => {
+  const server = serve()
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve))
+  t.after(() => server.close())
+  const get = query => fetch('http://127.0.0.1:' + server.address().port + '/api/compare?' + query)
+  const badQueries = [
+    'a=0&a=1&b=1&q=1,1,1,1,1',
+    'a=0&b=1&b=0&q=1,1,1,1,1',
+    'a=0&b=1&q=1,1,1,1,1&q=0,0,0,0,0',
+    'a=0%0A&b=1&q=1,1,1,1,1',
+    'a=0&b=1%0D&q=1,1,1,1,1',
+    'a=0&b=1&q=1,1,1,1,1%0A',
+    'a=0,1&b=1&q=1,1,1,1,1',
+    'a=0&b=1&q=1,1,1,1',
+    'a=0&b=1&q=1,1,1,1,1,1',
+    'a=0&b=1&q=1,,1,1,1',
+  ]
+  const accepted = []
+  for (const query of badQueries) {
+    if ((await get(query)).status !== 400) accepted.push(query)
+  }
+  assert.deepEqual(accepted, [], 'ambiguous or malformed query was accepted')
+  const response = await get('a=0&b=1&q=0,1,2,3,99')
+  assert.equal(response.status, 200)
+  assert.deepEqual(await response.json(), compare(rows, 0, 1, [0,1,2,3,99]))
+})
+
 test('December source pages and same-city weekly delta',()=>{
   assert.deepEqual(rows[25],['Sukkur',2,334000,32985,7937,10000,8000])
   assert.deepEqual(rows[42],['Sukkur',3,340000,35000,7937,10000,6000])
